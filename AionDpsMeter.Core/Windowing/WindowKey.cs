@@ -14,5 +14,6 @@ namespace AionDpsMeter.Core.Windowing
         PetAlert,
         SyncStatus,
         ArenaOverlay,
+        RaidGraph,
     }
 }

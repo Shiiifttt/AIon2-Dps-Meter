@@ -28,7 +28,7 @@ namespace AionDpsMeter.Services.Services.Session
             return (points, timeline, totalSec);
         }
 
-        private static long[] BuildDamageBuckets(IReadOnlyList<PlayerDamage> hitsNewestFirst, DateTime firstHit, int buckets)
+        internal static long[] BuildDamageBuckets(IReadOnlyList<PlayerDamage> hitsNewestFirst, DateTime firstHit, int buckets)
         {
             var bucketDamage = new long[buckets + 1];
 
@@ -44,7 +44,7 @@ namespace AionDpsMeter.Services.Services.Session
 
         // Apply a rolling average window to smooth per-second damage spikes
         // caused by network packet batching.
-        private static long[] SmoothDamage(long[] bucketDamage, int buckets)
+        internal static long[] SmoothDamage(long[] bucketDamage, int buckets)
         {
             var smoothed = new long[buckets + 1];
 
@@ -63,7 +63,7 @@ namespace AionDpsMeter.Services.Services.Session
             return smoothed;
         }
 
-        private static List<DpsDataPoint> BuildDataPoints(long[] bucketDamage, long[] smoothed, int buckets, double totalSec)
+        internal static List<DpsDataPoint> BuildDataPoints(long[] bucketDamage, long[] smoothed, int buckets, double totalSec)
         {
             var points = new List<DpsDataPoint>(buckets + 1);
             long cumDmg = 0;

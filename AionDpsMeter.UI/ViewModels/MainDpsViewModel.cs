@@ -285,6 +285,7 @@ namespace AionDpsMeter.UI.ViewModels
 
         public void OpenHistory() => windowHelper.OpenHistory();
         public void OpenStatEffCalc() => windowHelper.OpenStatEff();
+        public void OpenRaidGraph() => windowHelper.OpenRaidGraph();
 
         public void OpenSettings() => windowHelper.OpenSettings();
         public void Minimize() => windowHelper.HideMeter();

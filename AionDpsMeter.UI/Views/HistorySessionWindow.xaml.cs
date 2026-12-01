@@ -61,6 +61,17 @@ namespace AionDpsMeter.UI
 
         private void CloseButton_Click(object sender, RoutedEventArgs e) => Close();
 
+        private void RaidGraphButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (DataContext is not HistorySessionViewModel session) return;
+            _preview?.HideNow();
+            new RaidGraphWindow
+            {
+                DataContext = new RaidGraphViewModel(session.ComputeRaidGraph(), session.TargetName, _settingsService),
+                Owner = this
+            }.Show();
+        }
+
         private void PlayerItem_Click(object sender, MouseButtonEventArgs e)
         {
             if (sender is FrameworkElement el &&

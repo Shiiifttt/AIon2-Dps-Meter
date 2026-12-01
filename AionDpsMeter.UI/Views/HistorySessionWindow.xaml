@@ -133,7 +133,14 @@
                         </WrapPanel>
                     </StackPanel>
 
-                    <StackPanel Grid.Column="1" VerticalAlignment="Top" HorizontalAlignment="Right">
+                    <StackPanel Grid.Column="1" VerticalAlignment="Top" HorizontalAlignment="Right" Orientation="Horizontal">
+                        <Button Height="26" Padding="10,0" Margin="0,0,6,0"
+                                Click="RaidGraphButton_Click"
+                                Style="{StaticResource ModernButtonStyle}"
+                                Background="{StaticResource TertiaryBackgroundBrush}"
+                                ToolTip="Everyone's DPS over the fight on one graph">
+                            <TextBlock Text="Raid graph" FontSize="10"/>
+                        </Button>
                         <Button Content="&#x2715;"
                                 Width="26" Height="26" FontSize="10"
                                 HorizontalAlignment="Right"

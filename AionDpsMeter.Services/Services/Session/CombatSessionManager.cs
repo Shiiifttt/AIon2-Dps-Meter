@@ -232,6 +232,21 @@ namespace AionDpsMeter.Services.Services.Session
             }
         }
 
+        /// <summary>Every player in the current fight on one timeline, for the raid graph.</summary>
+        public RaidGraphData GetRaidGraphData()
+        {
+            lock (lockObject)
+            {
+                var session = GetActiveTargetSession();
+                if (session is null)
+                    return RaidGraphData.Empty;
+
+                return RaidGraphCalculator.Compute(session.GetPlayerStats()
+                    .Where(RaidGraphCalculator.IsShown)
+                    .Select(p => (p, session.GetCombatLog(p.PlayerId))));
+            }
+        }
+
         public TimeSpan GetCombatDuration()
         {
             lock (lockObject)

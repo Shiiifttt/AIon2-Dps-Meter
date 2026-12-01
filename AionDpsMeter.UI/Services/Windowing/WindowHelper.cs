@@ -266,6 +266,15 @@ namespace AionDpsMeter.UI.Services.Windowing
             windowManager.Open(WindowKey.History, historyWindow, true, null, MainWindow);
         }
 
+        public void OpenRaidGraph()
+        {
+            // Only one live raid graph; if it's already open, Open just focuses it, so don't start another refresh timer.
+            var window = new RaidGraphWindow();
+            if (!windowManager.IsOpen(WindowKey.RaidGraph))
+                window.DataContext = new RaidGraphViewModel(sessionManager, settingsService);
+            windowManager.Open(WindowKey.RaidGraph, window, true, null, MainWindow, WindowPersistenceMode.Bounds);
+        }
+
         public void OpenStatEff()
         {
             var statEfficiencyCalculatorViewModel  =new StatEfficiencyCalculatorViewModel(settingsService);

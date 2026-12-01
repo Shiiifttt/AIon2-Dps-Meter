@@ -50,6 +50,15 @@ namespace AionDpsMeter.UI.ViewModels.History
 
         public Guid SessionId => _snapshot.SessionId;
 
+        /// <summary>Everyone listed in this fight on one timeline, for the raid graph.</summary>
+        public RaidGraphData ComputeRaidGraph()
+        {
+            var shown = Players.Select(p => p.PlayerId).ToHashSet();
+            return RaidGraphCalculator.Compute(_snapshot.PlayerStats
+                .Where(p => shown.Contains(p.PlayerId))
+                .Select(p => (p, _snapshot.HitsByPlayer.TryGetValue(p.PlayerId, out var hits) ? hits : (IReadOnlyList<Core.Models.PlayerDamage>)[])));
+        }
+
         /// <summary>You in this fight, if you were in it.</summary>
         public HistoryPlayerViewModel? UserPlayer => Players.FirstOrDefault(p => p.IsUser);
 
