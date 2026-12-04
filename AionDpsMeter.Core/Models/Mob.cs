@@ -5,7 +5,7 @@ namespace AionDpsMeter.Core.Models
 {
     public class Mob : Entity
     {
-        private const int BossHpThreshold = 100_000_000;
+        private const int BossHpThreshold = 64_000_000; // lowest raid boss seen: Central Abyss Fusion Reactor, 64.2M
 
         public int MobCode { get; set; }
         public long HpTotal { get; set; }
@@ -17,26 +17,24 @@ namespace AionDpsMeter.Core.Models
 
         // When the boss frenzies (enrages), in local UTC. Set once at the pull, cleared when it leaves combat.
         public DateTime? FrenzyAtUtc { get; set; }
-        //public new string Name => GetMobName();
-        //public bool IsBoss => CanBeBoss();
-
-        public new string Name => GameDataProvider.Instance.GetMobName(MobCode);
-        public bool IsBoss => GameDataProvider.Instance.IsBoss(MobCode);
+        // A mob missing from mobs.json (new raid, hard mode) with boss-sized HP counts as a boss, so
+        // Boss Only and history don't silently drop it. Hard Ludra bosses: 2300284 (142.7M), 2300283 (190.3M).
+        public new string Name => GetMobName();
+        public bool IsBoss => CanBeBoss();
 
         public bool IsDummy => GameDataProvider.Instance.IsDummy(MobCode);
 
         private string GetMobName()
         {
             if (GameDataProvider.Instance.IsKnownMob(MobCode)) return GameDataProvider.Instance.GetMobName(MobCode);
-            if (HpTotal >= BossHpThreshold) return $"Unknown boss {MobCode}";
-            return $"Unknown {MobCode}";
+            if (MobCode > 0 && HpTotal >= BossHpThreshold) return $"Unknown boss {MobCode}";
+            return GameDataProvider.Instance.GetMobName(MobCode);
         }
 
         private bool CanBeBoss()
         {
             if (GameDataProvider.Instance.IsKnownMob(MobCode)) return GameDataProvider.Instance.IsBoss(MobCode);
-            if (HpTotal >= BossHpThreshold) return true;
-            return false;
+            return MobCode > 0 && HpTotal >= BossHpThreshold;
         }
     }
 }

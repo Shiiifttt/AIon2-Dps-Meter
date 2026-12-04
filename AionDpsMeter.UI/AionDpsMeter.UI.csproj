@@ -10,8 +10,8 @@
     <UseWindowsForms>true</UseWindowsForms>
     <AddRazorSupportForMvc>false</AddRazorSupportForMvc>
     <UseRazorSourceGenerator>true</UseRazorSourceGenerator>
-    <AssemblyVersion>1.11.18.335</AssemblyVersion>
-    <FileVersion>1.11.18.335</FileVersion>
+    <AssemblyVersion>1.11.19.336</AssemblyVersion>
+    <FileVersion>1.11.19.336</FileVersion>
     <ApplicationIcon>ICON_CH_SKILL_006.ico</ApplicationIcon>
   </PropertyGroup>
 
