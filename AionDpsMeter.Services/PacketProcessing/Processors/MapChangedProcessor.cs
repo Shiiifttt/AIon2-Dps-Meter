@@ -1,6 +1,7 @@
 using AionDpsMeter.Services.Extensions;
 using AionDpsMeter.Services.PacketProcessing.Routing;
 using AionDpsMeter.Services.Services.Arena;
+using AionDpsMeter.Services.Services.Location;
 
 namespace AionDpsMeter.Services.PacketProcessing.Processors
 {
@@ -9,7 +10,7 @@ namespace AionDpsMeter.Services.PacketProcessing.Processors
     /// Map ids seen: 1010 open world, 61 arena, 600063 / 500033 / 50 dungeons.
     /// </summary>
     [PacketOpcode(PacketOpcodes.MapChanged)]
-    internal class MapChangedProcessor(ArenaTracker arenaTracker) : IOpcodeProcessor
+    internal class MapChangedProcessor(ArenaTracker arenaTracker, LocationTracker locationTracker) : IOpcodeProcessor
     {
         public void Process(Packet packet)
         {
@@ -19,6 +20,7 @@ namespace AionDpsMeter.Services.PacketProcessing.Processors
             int mapId = data.ReadUInt32Le(offset);
             if (mapId <= 0) return;
             arenaTracker.OnMapChanged(mapId);
+            locationTracker.OnMapChanged(mapId);
         }
     }
 }

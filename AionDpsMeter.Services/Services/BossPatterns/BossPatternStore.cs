@@ -47,19 +47,17 @@ namespace AionDpsMeter.Services.Services.BossPatterns
                 .Union(learned.GetValueOrDefault(mobCode)?.Keys ?? Enumerable.Empty<int>());
 
         /// <summary>
-        /// The one mob code that has used this skill (shipped table or learned here), or null when none
-        /// or several have. Difficulty variants of a boss share skills, so those stay unresolved.
+        /// Every mob code that has used this skill (shipped table or learned here). Difficulty variants
+        /// of a boss share their skills, so it takes more than the skill to tell those apart.
         /// </summary>
-        public int? OnlyBossWithSkill(int skillCode)
+        public List<int> BossesWithSkill(int skillCode)
         {
-            int? found = null;
+            var found = new List<int>();
             foreach (var table in new[] { defaults, learned })
             {
                 foreach (var (mobCode, skills) in table)
                 {
-                    if (!skills.ContainsKey(skillCode)) continue;
-                    if (found is null) found = mobCode;
-                    else if (found != mobCode) return null;
+                    if (skills.ContainsKey(skillCode) && !found.Contains(mobCode)) found.Add(mobCode);
                 }
             }
             return found;

@@ -36,10 +36,10 @@ namespace AionDpsMeter.Services.Services.BossPatterns
 
         public BossPatternTracker(BossPatternStore store) => this.store = store;
 
-        /// <summary>The one boss known to use this skill, or null when no boss or several do.</summary>
-        public int? OnlyBossWithSkill(int skillCode)
+        /// <summary>Bosses known to use this skill.</summary>
+        public List<int> BossesWithSkill(int skillCode)
         {
-            lock (gate) return store.OnlyBossWithSkill(skillCode);
+            lock (gate) return store.BossesWithSkill(skillCode);
         }
 
         public void OnPull(int entityId, int mobCode, DateTime at)

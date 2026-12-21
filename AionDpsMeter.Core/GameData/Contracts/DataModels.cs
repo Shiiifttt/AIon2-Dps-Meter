@@ -17,6 +17,8 @@ namespace AionDpsMeter.Core.GameData.Contracts
         public string Name { get; set; } = string.Empty;
         public bool IsBoss { get; set; }
         public bool isDummy { get; set; }
+        /// <summary>Instance the mob belongs to (same numbering as the map id in 2136); bosses only, not all of them.</summary>
+        public int? DungeonId { get; set; }
     }
 
     public sealed class PetData

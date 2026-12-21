@@ -3,12 +3,13 @@ using AionDpsMeter.Core.Models;
 using AionDpsMeter.Services.PacketProcessing.Routing;
 using AionDpsMeter.Services.PacketProcessing.Shared;
 using AionDpsMeter.Services.Services.Entity;
+using AionDpsMeter.Services.Services.Location;
 using System.Diagnostics;
 
 namespace AionDpsMeter.Services.PacketProcessing.Processors
 {
     [PacketOpcode(PacketOpcodes.PartyInfo)]
-    internal class PartyProcessor(EntityTracker entityTracker) : IOpcodeProcessor
+    internal class PartyProcessor(EntityTracker entityTracker, LocationTracker locationTracker) : IOpcodeProcessor
     {
         private const byte MaskHasUnknown01 = 0x01;
         private const byte MaskHasUnknown02 = 0x02;
@@ -20,11 +21,33 @@ namespace AionDpsMeter.Services.PacketProcessing.Processors
 
         public void Process(Packet packet)
         {
+            if (ReadDungeonId(packet.Data) is { } dungeonId) locationTracker.OnPartyDungeon(dungeonId);
+
             List<Player> list = ParsePartyMemberBlocksStructured(packet.Data);
             if (list.Count > 0)
             {
                 foreach (var partyMember in list)
                     entityTracker.RegisterOrUpdateGlobalPlayer(partyMember);
+            }
+        }
+
+        // Header only, so a member block that doesn't parse can't lose it: <len> 0297 <u32 party key>
+        // <u8 length + name> <u8 size> <u32 dungeon id> ... (0 when the party wasn't formed for one).
+        private static int? ReadDungeonId(byte[] packet)
+        {
+            try
+            {
+                var r = new PacketReader(packet);
+                r.ReadVarInt();
+                r.ReadU16();
+                r.ReadU32();
+                r.ReadLengthPrefixedString();
+                r.ReadU8();
+                return (int)r.ReadU32();
+            }
+            catch
+            {
+                return null;
             }
         }
 

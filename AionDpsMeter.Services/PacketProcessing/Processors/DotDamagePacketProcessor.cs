@@ -47,9 +47,11 @@ namespace AionDpsMeter.Services.PacketProcessing.Processors
             var skillCode = ((int)reader.ReadU32()) / 100;
             if (!DataValidationHelper.IsReasonableSkillCode(skillCode)) return;
 
-            var damage = reader.ReadVarInt();
-
+            // Before the amount: on yourself it's a heal over time, sent as a negative 10-byte varint
+            // that ReadVarInt rejects (it used to log an error per tick).
             if (targetId == actorId) return;
+
+            var damage = reader.ReadVarInt();
 
             CharacterClass? characterClass;
             if (!gameData.IsTheostone(skillCode))

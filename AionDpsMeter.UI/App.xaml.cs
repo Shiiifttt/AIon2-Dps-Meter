@@ -5,6 +5,7 @@ using AionDpsMeter.Services.Services;
 using AionDpsMeter.Services.Services.Arena;
 using AionDpsMeter.Services.Services.BossPatterns;
 using AionDpsMeter.Services.Services.Entity;
+using AionDpsMeter.Services.Services.Location;
 using AionDpsMeter.Services.Services.Pets;
 using AionDpsMeter.Services.Services.Sync;
 using AionDpsMeter.Services.Services.Session;
@@ -74,6 +75,7 @@ namespace AionDpsMeter.UI
                     services.AddSingleton<PetAlertService>();
                     services.AddSingleton<MeterSyncMonitor>();
                     services.AddSingleton<ArenaTracker>();
+                    services.AddSingleton<LocationTracker>();
                     services.AddKeyedSingleton<ITimedEventTracker, BuffTimedEventTracker>("Buffs");
                     services.AddKeyedSingleton<ITimedEventTracker, SkillCdTimedEventTracker>("SkillCd");
                     services.AddSingleton<CombatSessionManager>();

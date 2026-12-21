@@ -37,5 +37,8 @@ namespace AionDpsMeter.Core.GameData.Repositories
 
         public bool IsDummy(int mobId) =>
           mobsById.TryGetValue(mobId, out var mob) && mob.isDummy;
+
+        public int? GetDungeonId(int mobId) =>
+            mobsById.TryGetValue(mobId, out var mob) ? mob.DungeonId : null;
     }
 }

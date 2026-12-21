@@ -70,6 +70,8 @@ namespace AionDpsMeter.Core.GameData.Services
 
         public bool IsDummy(int mobId) => Mobs.IsDummy(mobId);
 
+        public int? GetMobDungeonId(int mobId) => Mobs.GetDungeonId(mobId);
+
         public bool IsBuff (int buffId) => Skills.IsBuff(buffId);
 
     }
